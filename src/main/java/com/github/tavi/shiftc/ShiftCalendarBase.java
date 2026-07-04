@@ -24,8 +24,12 @@ public class ShiftCalendarBase {
     }
 
     public boolean test(final long epochDay) {
-        final int diff = (int) Math.abs(epochDay - start);
-        return diff  % (workingDays + offDays) < workingDays;
+        // Difference between days
+        final int diff = (int) (epochDay - start);
+        // Full working "week"
+        final int mod = workingDays + offDays;
+        // Normalization helps if epochDay is before the start date
+        return ((diff % mod) + mod) % mod < workingDays;
     }
 
     public boolean test(final String date) {

@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import com.github.tavi.shiftc.ShiftCalendarBase;
 
+
 public class BasicTests {
     
     @Test
@@ -21,6 +22,16 @@ public class BasicTests {
         assertTrue(base.test("2026-07-06"));
         assertTrue(base.test("2026-07-08"));
         assertFalse(base.test("2026-07-11"));
+    }
+
+    @Test
+    public void negativeTest() {
+        final ShiftCalendarBase base = new ShiftCalendarBase(
+            LocalDate.parse("2026-07-06").toEpochDay(), 
+            5, 2
+        );
+        assertTrue(base.test("2026-07-06"));
+        assertFalse(base.test("2026-07-05"));
     }
 
     @Test
