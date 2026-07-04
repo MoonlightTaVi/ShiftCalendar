@@ -8,21 +8,45 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 
+/**
+ * The base utility class for shift calculator.
+ */
 @AllArgsConstructor
 @NoArgsConstructor
 public class ShiftCalendarBase {
     
+    /** 
+     * This epoch day corresponds to the first working day.
+     * For example, for a usual 5/2 week it can be any Monday.
+     */
     @Setter @Getter
     long start;
+
+    /** The number of consequtive working days. */
     @Setter @Getter
     int workingDays;
+    /** The number of consequtive off-work days. */
     @Setter @Getter
     int offDays;
 
-    public void setStartDate(final String date) {
-        start = LocalDate.parse(date).toEpochDay();
+    /**
+     * Accepts the start date as a string of the default date format
+     * (yyyy-MM-dd), for example: 2011-12-31.
+     * 
+     * @param startDate      Any date that represents the first working day.
+     */
+    public void setStartDate(final String startDate) {
+        start = LocalDate.parse(startDate).toEpochDay();
     }
 
+    /**
+     * Checks if the epoch day is a working day.
+     * 
+     * @param epochDay      An epoch day count starts at 1970-01-01 
+     *                      and is incremented with each day after this date.
+     * @return              {@code true} if you will work / worked on this day;
+     *                      {@code false} if it is a day-off.
+     */
     public boolean test(final long epochDay) {
         // Difference between days
         final int diff = (int) (epochDay - start);
@@ -32,6 +56,14 @@ public class ShiftCalendarBase {
         return ((diff % mod) + mod) % mod < workingDays;
     }
 
+    /**
+     * Checks if the date is a working day.
+     * 
+     * @param date          This string should follow the default pattern:
+     *                      "yyyy-MM-dd".
+     * @return              {@code true} if you will work / worked on this day;
+     *                      {@code false} if it is a day-off.
+     */
     public boolean test(final String date) {
         return test(LocalDate.parse(date).toEpochDay());
     }
