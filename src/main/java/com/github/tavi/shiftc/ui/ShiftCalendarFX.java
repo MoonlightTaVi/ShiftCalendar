@@ -22,7 +22,9 @@ public class ShiftCalendarFX {
     /** The path to the preferences file. */
     static final String pathname = "./user-preferences.txt";
 
+    /** The width of the application window in pixels. */
     static final int WIDTH = 320;
+    /** The height of the application window in pixels. */
     static final int HEIGHT = 240;
 
 
@@ -36,9 +38,10 @@ public class ShiftCalendarFX {
     /** @see ShiftCalendarBase#getStartEpochDay() */
     DatePicker startDate;
     /** The date to be tested. */
-    DatePicker testDate;
+    DatePicker testedDate;
     /** The application response about the tested date. */
     TextField response;
+
 
     /** 
      * Initializes the JavaFX calendar application.
@@ -46,47 +49,65 @@ public class ShiftCalendarFX {
      * @param args          The launch arguments from the {@code main()} method.
      */
     public ShiftCalendarFX(final Stage stage) {
+        // Set up the base calendar; load from the file if possible
         configFile = new File(pathname);
         calendar = configFile.exists() ? serializer.read(configFile) : new ShiftCalendarBase();
 
+        // Set up the starting date
         final UiFactoryFx.DateChangeListener calendarUpdater = date -> calendar.setStartEpochDay(date.toEpochDay());
         startDate = new DatePicker(LocalDate.ofEpochDay(calendar.getStartEpochDay()));
         startDate.valueProperty().addListener(calendarUpdater);
 
-        testDate = new DatePicker(LocalDate.now());
+        // Set up the tested date and bind it to the textual response
+        testedDate = new DatePicker(LocalDate.now());
         response = new UiFactoryFx.ResponseField()
             .withPositiveResponse("It is a working day.")
             .withNegativeResponse("It is a day off.")
             .withWidth(WIDTH / 2)
             .withResponseSupplier(date -> calendar.test(date.toEpochDay()))
-            .bind(testDate);
+            .bind(testedDate);
         
-        final HBox topPanel = UiFactoryFx.createHPanel(
+        // Set up static tooltips
+        final HBox tooltipsPanel = UiFactoryFx.createHPanel(
             UiFactoryFx.createLabel("Working days", WIDTH / 3), 
             UiFactoryFx.createLabel("Days-off", WIDTH / 3)
         );
         
+        // The working days input field
         final UiFactoryFx.NumberChangeListener workingDaysUpdater = num -> calendar.setWorkingDays(num);
         workingDaysField = UiFactoryFx.createInputField(
             calendar.getWorkingDays(), WIDTH / 3
         );
         workingDaysField.textProperty().addListener(workingDaysUpdater);
-
+        // The days-off input field
         final UiFactoryFx.NumberChangeListener offDaysUpdater = num -> calendar.setOffDays(num);
         offDaysField = UiFactoryFx.createInputField(
             calendar.getOffDays(), WIDTH / 3
         );
         offDaysField.textProperty().addListener(offDaysUpdater);
+        // The panel for these input fields
+        final HBox inputPanel = UiFactoryFx.createHPanel(
+            workingDaysField, 
+            offDaysField
+        );
 
-        final HBox hPanel = UiFactoryFx.createHPanel(workingDaysField, offDaysField);
-        final VBox root = UiFactoryFx.createVPanel(topPanel, hPanel, startDate, testDate, response);
+        // The vertical root panel
+        final VBox root = UiFactoryFx.createVPanel(
+            tooltipsPanel, 
+            inputPanel, 
+            startDate, 
+            testedDate, 
+            response
+        );
 
+        // Last step
         stage.setScene(new Scene(root, WIDTH, HEIGHT));
         stage.setTitle("Shift calculator");
         stage.show();
-        testDate.requestFocus();
+        testedDate.requestFocus();
     }
 
+    
     /** Saves the preferences to a file. */
     public void save() {
         serializer.write(calendar, configFile);
