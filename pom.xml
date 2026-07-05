@@ -13,6 +13,30 @@
         <maven.compiler.target>17</maven.compiler.target>
     </properties>
 
+    <build>  
+        <plugins>  
+            <!-- JavaFX Maven Plugin is required -->  
+            <plugin>  
+                <groupId>org.openjfx</groupId>  
+                <artifactId>javafx-maven-plugin</artifactId>  
+                <version>0.0.8</version> 
+                <executions>  
+                    <execution>  
+                        <!-- Default execution (required for bundling) -->  
+                        <id>default-cli</id>  
+                        <configuration>  
+                            <!-- List of JavaFX modules -->  
+                            <modules>  
+                                <module>javafx.controls</module>
+                            </modules>   
+                            <mainClass>com.github.tavi.shiftc.Main</mainClass>  
+                        </configuration>  
+                    </execution>  
+                </executions>  
+            </plugin>  
+        </plugins>  
+    </build>  
+
     <dependencies>
 
         <dependency>
@@ -25,7 +49,7 @@
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>26.0.1</version>
+            <version>17.0.19</version>
             <scope>compile</scope>
         </dependency>
 
