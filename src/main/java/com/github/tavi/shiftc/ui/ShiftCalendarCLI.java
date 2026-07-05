@@ -9,7 +9,7 @@ import com.github.tavi.shiftc.util.ShiftCalendarSerializer;
 
 
 /** May be used to run the application interactive in the comand line. */
-public class ShiftCalendarCLI implements ShiftCalendarApplication {
+public class ShiftCalendarCLI {
 
     /** The path to the preferences file. */
     static final String pathname = "./user-preferences.txt";
@@ -52,7 +52,9 @@ public class ShiftCalendarCLI implements ShiftCalendarApplication {
     }
 
 
-    @Override
+    /**
+     * The main CLI application loop.
+     */
     public void run() {
         System.out.println("Enter any date in the default format to test it.");
         System.out.println("To quit, simply press enter.");

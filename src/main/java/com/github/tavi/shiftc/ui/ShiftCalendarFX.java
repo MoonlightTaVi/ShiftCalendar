@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import com.github.tavi.shiftc.core.ShiftCalendarBase;
 import com.github.tavi.shiftc.util.ShiftCalendarSerializer;
 
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
@@ -16,7 +17,7 @@ import javafx.stage.Stage;
 /**
  * A GUI version of the shift calendar powered by JavaFX.
  */
-public class ShiftCalendarFX implements ShiftCalendarApplication {
+public class ShiftCalendarFX {
 
     /** The path to the preferences file. */
     static final String pathname = "./user-preferences.txt";
@@ -38,41 +39,44 @@ public class ShiftCalendarFX implements ShiftCalendarApplication {
      * 
      * @param args          The launch arguments from the {@code main()} method.
      */
-    public ShiftCalendarFX() {
+    public ShiftCalendarFX(final Stage stage) {
         configFile = new File(pathname);
         calendar = configFile.exists() ? serializer.read(configFile) : new ShiftCalendarBase();
-    }
 
-
-    public void start(final Stage stage) {
         startDate = new DatePicker(LocalDate.ofEpochDay(calendar.getStartEpochDay()));
         testDate = new DatePicker(LocalDate.now());
+
         response = new TextField();
-        final VBox root = new VBox(10, startDate, testDate, response);
+        response.setEditable(false);
+        response.setMaxWidth(150);
 
-        stage.setScene(new Scene(root, 300, 150));
-        stage.setTitle("Shift calculator");
-        stage.show();
-
-        run();
-    }
-
-    /** @apiNote Configures the JavaFX application window and updates it. */
-    @Override
-    public void run() {
         startDate.valueProperty().addListener(
             (obs, oldDate, newDate) -> {
                 calendar.setStartEpochDay(newDate.toEpochDay());
             });
-        
         testDate.valueProperty().addListener(
-            (obs, oldDate, newDate) -> {
-                final boolean isWorkingDay = calendar.test(newDate.toEpochDay());
-                response.setText(isWorkingDay ? "It is a working day." : "It is a day-off.");
-            });
-        
+            (obs, oldDate, newDate) -> updateResponse(newDate.toEpochDay())
+        );
         // Force-update the response
-        testDate.setValue(LocalDate.now());
+        updateResponse(testDate.getValue().toEpochDay());
+
+        final VBox root = new VBox(10, startDate, testDate, response);
+        root.setAlignment(Pos.CENTER);
+
+        stage.setScene(new Scene(root, 300, 150));
+        stage.setTitle("Shift calculator");
+        stage.show();
+    }
+
+    /** Saves the preferences to a file. */
+    public void save() {
+        serializer.write(calendar, configFile);
+    }
+
+
+    private void updateResponse(final long newEpochDay) {
+        final boolean isWorkingDay = calendar.test(newEpochDay);
+        response.setText(isWorkingDay ? "It is a working day." : "It is a day-off.");
     }
 
 }
