@@ -21,7 +21,19 @@ and the weekends are day-offs.
 * Both CLI and GUI (JavaFX) are fully functional.
 * The user preferences are saved to a TXT file before each application shutdown.
 
-# TODO
+# Builds
 
-Application requires JavaFX SDK to work properly;
-executable standalone builds are not yet available.
+The application is available in a couple of versions:
+- CLI build (< 10 Mb)
+- GUI build (> 200 Mb)
+
+The CLI version works on any OS as long as JDK 17+ is installed: run
+`java -jar <app-name>` in the bash (in the application directory) to launch. It is also shipped with `.sh` and `.bat` scripts
+which will launch the application when double-clicked.
+
+The GUI version is completely standalone 
+(it includes JDK 17 in it, therefore it takes that much space) and is only
+available for Linux at the current moment.
+
+To launch the GUI version, double click the image file from the `bin` directory;
+a shortcut to this image can also be created manually.
