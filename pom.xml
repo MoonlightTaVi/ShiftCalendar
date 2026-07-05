@@ -24,12 +24,8 @@
                     <execution>  
                         <!-- Default execution (required for bundling) -->  
                         <id>default-cli</id>  
-                        <configuration>  
-                            <!-- List of JavaFX modules -->  
-                            <modules>  
-                                <module>javafx.controls</module>
-                            </modules>   
-                            <mainClass>com.github.tavi.shiftc.Main</mainClass>  
+                        <configuration>
+                            <mainClass>com.github.tavi.shiftc.GuiMainFx</mainClass>
                         </configuration>  
                     </execution>  
                 </executions>  

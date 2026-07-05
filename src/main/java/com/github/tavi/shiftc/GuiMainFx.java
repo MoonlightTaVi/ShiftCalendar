@@ -1,8 +1,5 @@
 package com.github.tavi.shiftc;
 
-import java.util.Scanner;
-
-import com.github.tavi.shiftc.ui.ShiftCalendarCLI;
 import com.github.tavi.shiftc.ui.ShiftCalendarFX;
 
 import javafx.application.Application;
@@ -10,14 +7,14 @@ import javafx.stage.Stage;
 
 
 /**
- * The Shift Calculator can be used to check if some day is a working day
- * or a day off, based on the working week specifics.
+ * The JavaFX GUI version of the application. 
+ * Can be launched via {@code mvn javafx:run}.
  */
-public class Main extends Application {
+public class GuiMainFx extends Application {
     
     /**
      * Launches the GUI application window.
-     * DO NOT call this method manually; use {@code mvn javafx:run} instead.
+     * DO NOT call this method manually.
      */
     public static void main(final String[] args) {
         launch(args);
@@ -35,13 +32,6 @@ public class Main extends Application {
     @Override
     public void stop() {
         calendar.save();
-    }
-
-    static void runCLI() {
-        final Scanner scanner = new Scanner(System.in);
-        final ShiftCalendarCLI app = new ShiftCalendarCLI(scanner);
-        app.run();
-        scanner.close();
     }
     
 }
