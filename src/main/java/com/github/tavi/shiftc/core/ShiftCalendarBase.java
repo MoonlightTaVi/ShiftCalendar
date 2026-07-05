@@ -20,14 +20,14 @@ public class ShiftCalendarBase {
      * For example, for a usual 5/2 week it can be any Monday.
      */
     @Setter @Getter
-    long startEpochDay;
+    long startEpochDay = LocalDate.now().toEpochDay();
 
     /** The number of consequtive working days. */
     @Setter @Getter
-    int workingDays;
+    int workingDays = 2;
     /** The number of consequtive off-work days. */
     @Setter @Getter
-    int offDays;
+    int offDays = 2;
 
     /**
      * Accepts the start date as a string of the default date format
@@ -50,8 +50,12 @@ public class ShiftCalendarBase {
     public boolean test(final long epochDay) {
         // Difference between days
         final int diff = (int) (epochDay - startEpochDay);
+        if (diff == 0)
+            return true;
         // Full working "week"
         final int mod = workingDays + offDays;
+        if (mod == 0)
+            return false;
         // Normalization helps if epochDay is before the start date
         return ((diff % mod) + mod) % mod < workingDays;
     }
