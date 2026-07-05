@@ -1,4 +1,4 @@
-package com.github.tavi.shiftc;
+package com.github.tavi.shiftc.core;
 
 import java.time.LocalDate;
 
@@ -20,7 +20,7 @@ public class ShiftCalendarBase {
      * For example, for a usual 5/2 week it can be any Monday.
      */
     @Setter @Getter
-    long start;
+    long startEpochDay;
 
     /** The number of consequtive working days. */
     @Setter @Getter
@@ -36,7 +36,7 @@ public class ShiftCalendarBase {
      * @param startDate      Any date that represents the first working day.
      */
     public void setStartDate(final String startDate) {
-        start = LocalDate.parse(startDate).toEpochDay();
+        startEpochDay = LocalDate.parse(startDate).toEpochDay();
     }
 
     /**
@@ -49,7 +49,7 @@ public class ShiftCalendarBase {
      */
     public boolean test(final long epochDay) {
         // Difference between days
-        final int diff = (int) (epochDay - start);
+        final int diff = (int) (epochDay - startEpochDay);
         // Full working "week"
         final int mod = workingDays + offDays;
         // Normalization helps if epochDay is before the start date
@@ -68,4 +68,17 @@ public class ShiftCalendarBase {
         return test(LocalDate.parse(date).toEpochDay());
     }
 
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (obj == null)
+            return false;
+        if (obj instanceof final ShiftCalendarBase o) {
+            return 
+                startEpochDay == o.startEpochDay && 
+                workingDays == o.workingDays && 
+                offDays == o.offDays;
+        }
+        return false;
+    }
 }

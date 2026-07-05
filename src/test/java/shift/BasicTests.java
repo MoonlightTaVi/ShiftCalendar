@@ -8,9 +8,10 @@ import java.time.LocalDate;
 
 import org.junit.jupiter.api.Test;
 
-import com.github.tavi.shiftc.ShiftCalendarBase;
+import com.github.tavi.shiftc.core.ShiftCalendarBase;
 
 
+/** Basic application logic tests. */
 public class BasicTests {
     
     @Test
@@ -19,9 +20,9 @@ public class BasicTests {
             LocalDate.parse("2026-07-06").toEpochDay(), 
             5, 2
         );
-        assertTrue(base.test("2026-07-06"));
-        assertTrue(base.test("2026-07-08"));
-        assertFalse(base.test("2026-07-11"));
+        assertTrue(base.test("2026-07-06"));    // Monday
+        assertTrue(base.test("2026-07-08"));    // Wednesday
+        assertFalse(base.test("2026-07-11"));   // Saturday
     }
 
     @Test
@@ -30,8 +31,8 @@ public class BasicTests {
             LocalDate.parse("2026-07-06").toEpochDay(), 
             5, 2
         );
-        assertTrue(base.test("2026-07-06"));
-        assertFalse(base.test("2026-07-05"));
+        assertTrue(base.test("2026-07-06"));    // Modnay
+        assertFalse(base.test("2026-07-05"));   // Sunday (the day before)
     }
 
     @Test
@@ -41,6 +42,8 @@ public class BasicTests {
             LocalDate.now().toEpochDay(), 
             2, 2
         );
+        // Each odd couple of days  = work
+        // Each even couple of days = day off
         for (int i = 0; i < 100; i++) {
             final boolean expected = (i / 2) % 2 == 0;
             assertEquals(expected, base.test(today + i));
